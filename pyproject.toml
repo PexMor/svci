@@ -1,0 +1,42 @@
+[project]
+name = "svci"
+version = "1.1.1"
+description = "A tool to install Python as SystemD or LaunchD service"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "PexMor" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "configargparse",
+    "jeepney; sys_platform == 'linux'",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/PexMor/svci"
+Repository = "https://github.com/PexMor/svci"
+Issues = "https://github.com/PexMor/svci/issues"
+
+[project.scripts]
+svci = "svci.cli:main"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+    "freezegun>=1.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12.0"]
+build-backend = "uv_build"

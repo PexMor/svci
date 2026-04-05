@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>svc-example</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #475569;
+            transition: background 0.3s;
+        }
+        .dot.ok { background: #22c55e; }
+        .dot.err { background: #ef4444; }
+        .label { font-size: 0.9rem; color: #94a3b8; }
+        table { width: 100%; border-collapse: collapse; }
+        td {
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #334155;
+        }
+        td:first-child { color: #94a3b8; width: 40%; }
+        td:last-child { font-family: monospace; }
+        .error { color: #ef4444; font-size: 0.85rem; margin-top: 0.5rem; }
+        button {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        button:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>svc-example</h1>
+        <div class="status">
+            <div class="dot" id="dot"></div>
+            <span class="label" id="status-text">Checking...</span>
+        </div>
+        <table id="details"></table>
+        <div class="error" id="error"></div>
+        <button onclick="checkHealth()">Refresh</button>
+    </div>
+
+    <script>
+        async function checkHealth() {
+            const dot = document.getElementById("dot");
+            const statusText = document.getElementById("status-text");
+            const details = document.getElementById("details");
+            const error = document.getElementById("error");
+
+            dot.className = "dot";
+            statusText.textContent = "Checking...";
+            details.innerHTML = "";
+            error.textContent = "";
+
+            try {
+                const res = await fetch("/api/v1/health");
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                dot.classList.add("ok");
+                statusText.textContent = "Healthy";
+
+                const rows = [
+                    ["Status", data.status],
+                    ["Timestamp", data.timestamp],
+                    ["Hostname", data.hostname],
+                    ["Platform", data.platform],
+                    ["Python", data.python],
+                ];
+                details.innerHTML = rows
+                    .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+                    .join("");
+            } catch (e) {
+                dot.classList.add("err");
+                statusText.textContent = "Unreachable";
+                error.textContent = e.message;
+            }
+        }
+
+        checkHealth();
+        setInterval(checkHealth, 10000);
+    </script>
+</body>
+</html>

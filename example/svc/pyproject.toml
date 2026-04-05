@@ -1,0 +1,23 @@
+[project]
+name = "svc-example"
+version = "0.1.0"
+description = "Example FastAPI service for testing svci"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "configargparse",
+]
+
+[project.scripts]
+svc-example = "app:main"
+
+[tool.svci]
+name = "svc-example"
+description = "Example FastAPI health-check service"
+run_cmd = "uv run python app.py"
+service_mode = "user"
+
+[tool.svci.environment]
+SVC_HOST = "0.0.0.0"
+SVC_PORT = "8000"
