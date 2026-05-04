@@ -16,6 +16,11 @@ A tool to install Python apps as systemd (Linux) or launchd (macOS) services.
 - D-Bus integration for systemd control (via jeepney)
 - Modern launchctl commands (bootstrap/bootout/kickstart) for macOS
 
+## Requirements
+
+- Python 3.10 or newer
+- Linux (systemd) or macOS (launchd)
+
 ## Installation
 
 ```bash

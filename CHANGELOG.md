@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Lowered minimum Python requirement from 3.14 to 3.10 for broader compatibility
+- Added `tomli` as a conditional dependency for Python < 3.11 (`tomllib` is stdlib from 3.11)
+
 ## 1.1.1
 
 - Resolve run command executable to absolute path using `shutil.which()` — fixes `203/EXEC` on systemd and `EX_CONFIG` on launchd when the executable (e.g. `uv`) is not in the service manager's default PATH

@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import sys
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ImportError:
+    import tomli as tomllib  # type: ignore[no-redef]
 
 import configargparse
 
@@ -86,7 +90,7 @@ def build_parser() -> configargparse.ArgumentParser:
     )
 
     p.add_argument(
-        "--version", action="version", version="%(prog)s 1.1.1",
+        "--version", action="version", version="%(prog)s 1.2.0",
     )
 
     # --- pyproject.toml ---
